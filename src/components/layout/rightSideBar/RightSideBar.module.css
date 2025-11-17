@@ -1,0 +1,15 @@
+.rightSidebar {
+  width: 300px;
+  height: 100vh;
+  background: var(--color-bg-elevated);
+  border-left: 1px solid var(--color-border-subtle);
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  gap: 24px;
+  z-index: 1000;
+  position: sticky;
+  top: 0;
+  right: 0;
+  transition: width 200ms ease, padding 200ms ease;
+}

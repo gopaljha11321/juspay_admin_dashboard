@@ -1,0 +1,28 @@
+.root {
+  margin-left: 32px;
+  flex: 1;
+  max-width: 420px;
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid #e5e7eb;
+  background: #ffffff;
+  color: var(--color-text-subtle);
+}
+
+.shortcut {
+  font-size: 11px;
+  color: var(--color-text-subtle);
+  padding: 2px 6px;
+  border-radius: 999px;
+  border: 1px solid #e5e7eb;
+  background: #f9fafb;
+}
+
+
+

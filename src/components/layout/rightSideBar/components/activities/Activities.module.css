@@ -1,0 +1,41 @@
+.activities {
+  padding: 4px;
+  gap: 8px;
+  display: flex;
+  flex-direction: column;
+}
+.activitiesHeader {
+  color: var(--color-text-strong);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 8px 4px;
+}
+.activitiesItem {
+  padding: 4px;
+  gap: 8px;
+  display: flex;
+  flex-direction: row;
+  position: relative;
+  width: 100%;
+}
+
+.activitiesContent {
+  flex: 1;
+  min-width: 0;
+}
+
+.activitiesTitle {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  color: var(--color-text-strong);
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.activitiesTime {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+  color: var(--color-text-subtle);
+}

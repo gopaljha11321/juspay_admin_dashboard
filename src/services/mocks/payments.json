@@ -1,0 +1,126 @@
+[
+  {
+    "id": "PAY-1001",
+    "customer": "Acme Corp",
+    "amount": 129990,
+    "currency": "INR",
+    "status": "success",
+    "method": "card",
+    "date": "2025-11-13T10:45:00.000Z",
+    "orderId": "ORD-2411001",
+    "fee": 1899,
+    "settlementDate": "2025-11-14T09:20:00.000Z"
+  },
+  {
+    "id": "PAY-1002",
+    "customer": "BlueBird Foods",
+    "amount": 45990,
+    "currency": "INR",
+    "status": "pending",
+    "method": "upi",
+    "date": "2025-11-13T11:05:00.000Z",
+    "orderId": "ORD-2411002",
+    "fee": 799,
+    "settlementDate": "2025-11-15T09:00:00.000Z"
+  },
+  {
+    "id": "PAY-1003",
+    "customer": "Nova Mobility",
+    "amount": 9990,
+    "currency": "INR",
+    "status": "failed",
+    "method": "card",
+    "date": "2025-11-13T11:12:00.000Z",
+    "orderId": "ORD-2411003",
+    "fee": 0,
+    "settlementDate": "2025-11-13T11:12:00.000Z"
+  },
+  {
+    "id": "PAY-1004",
+    "customer": "Pixel Labs",
+    "amount": 259990,
+    "currency": "INR",
+    "status": "success",
+    "method": "netbanking",
+    "date": "2025-11-12T14:20:00.000Z",
+    "orderId": "ORD-2410901",
+    "fee": 3899,
+    "settlementDate": "2025-11-13T09:15:00.000Z"
+  },
+  {
+    "id": "PAY-1005",
+    "customer": "Orbit Retail",
+    "amount": 64990,
+    "currency": "INR",
+    "status": "success",
+    "method": "upi",
+    "date": "2025-11-12T16:45:00.000Z",
+    "orderId": "ORD-2410902",
+    "fee": 999,
+    "settlementDate": "2025-11-13T10:00:00.000Z"
+  },
+  {
+    "id": "PAY-1006",
+    "customer": "CloudNine Fitness",
+    "amount": 19990,
+    "currency": "INR",
+    "status": "pending",
+    "method": "wallet",
+    "date": "2025-11-11T09:10:00.000Z",
+    "orderId": "ORD-2410801",
+    "fee": 399,
+    "settlementDate": "2025-11-14T08:45:00.000Z"
+  },
+  {
+    "id": "PAY-1007",
+    "customer": "Summit Hotels",
+    "amount": 349990,
+    "currency": "INR",
+    "status": "success",
+    "method": "card",
+    "date": "2025-11-11T12:30:00.000Z",
+    "orderId": "ORD-2410802",
+    "fee": 4999,
+    "settlementDate": "2025-11-12T09:30:00.000Z"
+  },
+  {
+    "id": "PAY-1008",
+    "customer": "GreenLeaf Organics",
+    "amount": 29990,
+    "currency": "INR",
+    "status": "failed",
+    "method": "upi",
+    "date": "2025-11-10T18:05:00.000Z",
+    "orderId": "ORD-2410701",
+    "fee": 0,
+    "settlementDate": "2025-11-10T18:05:00.000Z"
+  },
+  {
+    "id": "PAY-1009",
+    "customer": "Urban Threads",
+    "amount": 79990,
+    "currency": "INR",
+    "status": "success",
+    "method": "card",
+    "date": "2025-11-10T19:20:00.000Z",
+    "orderId": "ORD-2410702",
+    "fee": 1299,
+    "settlementDate": "2025-11-11T09:00:00.000Z"
+  },
+  {
+    "id": "PAY-1010",
+    "customer": "Skyline Travels",
+    "amount": 159990,
+    "currency": "INR",
+    "status": "success",
+    "method": "netbanking",
+    "date": "2025-11-09T08:55:00.000Z",
+    "orderId": "ORD-2410601",
+    "fee": 2499,
+    "settlementDate": "2025-11-10T09:15:00.000Z"
+  }
+]
+
+
+
+
