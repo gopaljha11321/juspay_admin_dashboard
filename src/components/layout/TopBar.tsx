@@ -1,12 +1,12 @@
 import { useTheme } from "../../context/ThemeContext";
 import { useLeftSidebar } from "../../context/LeftSidebarContext";
 import { useRightSidebar } from "../../context/RightSidebarContext";
-import Bell from "../../public/assets/svgs/bell";
-import ClockCounterWise from "../../public/assets/svgs/clockCounterWise";
-import Contact from "../../public/assets/svgs/contact";
-import Star from "../../public/assets/svgs/star";
+import Bell from "../../assets/svgs/bell";
+import ClockCounterWise from "../../assets/svgs/clockCounterWise";
+import Contact from "../../assets/svgs/contact";
+import Star from "../../assets/svgs/star";
 import { Switch } from "../ui/Switch";
-import { SearchInput } from "../ui/SearchInput";
+import { SearchInput } from "../ui/searchInput";
 import cn from "classnames";
 
 export const TopBar = () => {
@@ -43,7 +43,7 @@ export const TopBar = () => {
       </div>
 
       <div className="topbar__right">
-        <SearchInput />
+        <SearchInput hocStyles={{ width: "160px" }} />
         <div className="topbar__right-icons">
           <div className="topbar-icon">
             <Switch checked={theme === "dark"} onChange={toggleTheme} />

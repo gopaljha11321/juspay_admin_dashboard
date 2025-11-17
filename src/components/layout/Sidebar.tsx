@@ -1,18 +1,18 @@
 import { useState, type ReactNode } from "react";
 import userIcon from "../../public/assets/images/userIcon.png";
 import cn from "classnames";
-import Dot from "../../public/assets/svgs/dot";
-import PieChart from "../../public/assets/svgs/pieChart";
-import Ecommerce from "../../public/assets/svgs/ecommerce";
-import Folder from "../../public/assets/svgs/folder";
-import Learning from "../../public/assets/svgs/learning";
-import UserProfile from "../../public/assets/svgs/userProfile";
-import Account from "../../public/assets/svgs/account";
-import Corporate from "../../public/assets/svgs/corporate";
-import Blog from "../../public/assets/svgs/blog";
-import Social from "../../public/assets/svgs/social";
-import ArrowLineDown from "../../public/assets/svgs/arrowLineDown";
-import ChevronRight from "../../public/assets/svgs/chevronRight";
+import Dot from "../../assets/svgs/dot";
+import PieChart from "../../assets/svgs/pieChart";
+import Ecommerce from "../../assets/svgs/ecommerce";
+import Folder from "../../assets/svgs/folder";
+import Learning from "../../assets/svgs/learning";
+import UserProfile from "../../assets/svgs/userProfile";
+import Account from "../../assets/svgs/account";
+import Corporate from "../../assets/svgs/corporate";
+import Blog from "../../assets/svgs/blog";
+import Social from "../../assets/svgs/social";
+import ArrowLineDown from "../../assets/svgs/arrowLineDown";
+import ChevronRight from "../../assets/svgs/chevronRight";
 import { useLeftSidebar } from "src/context/LeftSidebarContext";
 
 type NavItemConfig = {

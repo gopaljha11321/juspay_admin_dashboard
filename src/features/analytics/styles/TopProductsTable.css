@@ -1,0 +1,70 @@
+.top-products {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.top-products__title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-text-strong, #0f172a);
+  margin: 0 0 16px 0;
+}
+
+.top-products__table-wrapper {
+  overflow-x: auto;
+}
+
+.top-products__table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.top-products__table thead th {
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-subtle, #64748b);
+  padding: 12px 16px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.top-products__table tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+.top-products__table tbody tr:hover {
+  background-color: #f8fafc;
+}
+
+.top-products__table tbody td {
+  padding: 16px;
+  font-size: 14px;
+  color: var(--color-text-strong, #0f172a);
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.top-products__table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.top-products__name {
+  font-weight: 500;
+}
+
+.top-products__table tbody td:not(.top-products__name) {
+  color: var(--color-text-subtle, #64748b);
+}
+
+@media (max-width: 768px) {
+  .top-products__table {
+    font-size: 12px;
+  }
+
+  .top-products__table thead th,
+  .top-products__table tbody td {
+    padding: 12px 8px;
+  }
+}
+

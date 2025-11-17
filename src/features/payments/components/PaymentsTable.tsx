@@ -1,167 +1,244 @@
-import { useMemo, useState } from 'react';
-import type { Payment } from '../types';
-import { formatCurrency } from '../../../utils/formatCurrency';
-import { formatDateTime } from '../../../utils/formatDate';
-import { sortBy, SortConfig, SortDirection } from '../../../utils/sortUtils';
+import type { PaymentsTableProps } from "../types";
+import { formatRelativeTime } from "../../../utils/formatRelativeTime";
+import { SearchInput } from "src/components/ui/searchInput";
+import ChevronRight from "src/assets/svgs/chevronRight";
+import ChevronLeft from "src/assets/svgs/chevronLeft";
+import PlusIcon from "src/assets/svgs/plus";
+import FilterIcon from "src/assets/svgs/filter";
+import SortArrowsIcon from "src/assets/svgs/sortArrows";
+import CalendarIcon from "src/assets/svgs/calendar";
+import { usePaymentsTable } from "../hooks/usePaymentsTable";
+import { getInitials, getAvatarColor } from "../utils/avatar.utils";
+import { getStatusLabel } from "../utils/status.utils";
+import {
+  PAYMENTS_TABLE_CONSTANTS,
+  TABLE_MESSAGES,
+} from "../constants/paymentsTable.constants";
 
-type ColumnKey = keyof Payment | 'customerOrder';
-
-type PaymentsTableProps = {
-  payments: Payment[];
-  isLoading: boolean;
-};
-
-const PAGE_SIZE = 6;
-
-export const PaymentsTable = ({ payments, isLoading }: PaymentsTableProps) => {
-  const [page, setPage] = useState(1);
-  const [sortConfig, setSortConfig] = useState<SortConfig<Payment> | null>(null);
-
-  const sortedPayments = useMemo(
-    () => sortBy(payments, sortConfig),
-    [payments, sortConfig]
-  );
-
-  const pageCount = Math.max(1, Math.ceil(sortedPayments.length / PAGE_SIZE));
-
-  const paginatedPayments = useMemo(
-    () => sortedPayments.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE),
-    [sortedPayments, page]
-  );
-
-  const setSort = (key: keyof Payment | 'customer') => {
-    setPage(1);
-    setSortConfig((current) => {
-      if (current && current.key === key) {
-        const nextDirection: SortDirection = current.direction === 'asc' ? 'desc' : 'asc';
-        return { key: current.key, direction: nextDirection };
-      }
-      return { key, direction: 'asc' };
-    });
-  };
-
-  const sortIndicatorFor = (key: ColumnKey) => {
-    if (!sortConfig || sortConfig.key !== key) return null;
-    return sortConfig.direction === 'asc' ? '↑' : '↓';
-  };
+export const PaymentsTable = ({
+  payments,
+  isLoading,
+  searchQuery,
+  setSearchQuery,
+  statusFilter,
+  setStatusFilter,
+  handleToggleDashboard,
+}: PaymentsTableProps) => {
+  const {
+    page,
+    pageCount,
+    selectedRows,
+    paginatedPayments,
+    filteredPaymentsCount,
+    setPage,
+    toggleRowSelection,
+    toggleAllRows,
+    setSort,
+    sortIndicatorFor,
+    goToNextPage,
+    goToPreviousPage,
+    isAllRowsSelected,
+  } = usePaymentsTable({ payments, searchQuery });
 
   return (
-    <section className="table-card" aria-label="Payments table">
-      <header className="table-card__header">
-        <div>
-          <h2 className="table-card__title">Recent payments</h2>
-          <p className="table-card__subtitle">
-            {isLoading ? 'Loading latest transactions…' : `Showing ${payments.length} records`}
-          </p>
-        </div>
-      </header>
-
-      <div className="table-wrapper">
-        <table>
-          <thead>
-            <tr>
-              <th>
-                <button type="button" onClick={() => setSort('date')}>
-                  Date {sortIndicatorFor('date')}
-                </button>
-              </th>
-              <th>
-                <button type="button" onClick={() => setSort('customer')}>
-                  Customer {sortIndicatorFor('customer')}
-                </button>
-              </th>
-              <th>Order</th>
-              <th>
-                <button type="button" onClick={() => setSort('amount')}>
-                  Amount {sortIndicatorFor('amount')}
-                </button>
-              </th>
-              <th>Status</th>
-              <th>Method</th>
-              <th>Fee</th>
-              <th>Settlement</th>
-            </tr>
-          </thead>
-          <tbody>
-            {isLoading ? (
-              <tr>
-                <td colSpan={8}>Loading payments…</td>
-              </tr>
-            ) : paginatedPayments.length ? (
-              paginatedPayments.map((payment) => (
-                <tr key={payment.id}>
-                  <td>{formatDateTime(payment.date)}</td>
-                  <td>{payment.customer}</td>
-                  <td>{payment.orderId}</td>
-                  <td>{formatCurrency(payment.amount, payment.currency)}</td>
-                  <td>
-                    <span
-                      className={`status-pill status-pill--${payment.status}`}
-                    >
-                      <span className="status-pill__dot" />
-                      {payment.status === 'success'
-                        ? 'Success'
-                        : payment.status === 'pending'
-                        ? 'Pending'
-                        : 'Failed'}
-                    </span>
-                  </td>
-                  <td>{payment.method.toUpperCase()}</td>
-                  <td>{formatCurrency(payment.fee, payment.currency)}</td>
-                  <td>{formatDateTime(payment.settlementDate)}</td>
-                </tr>
-              ))
-            ) : (
-              <tr>
-                <td colSpan={8}>No payments match your filters.</td>
-              </tr>
-            )}
-          </tbody>
-        </table>
+    <div>
+      <div className="order-list-header">
+        {TABLE_MESSAGES.ORDER_LIST_HEADER}
       </div>
 
-      <footer className="pagination">
-        <div>
-          Page {page} of {pageCount}
+      <section className="order-list-wrapper">
+        <div className="table-filters">
+          <div className="table-filters__left">
+            <button className="filter-btn filter-btn--icon">
+              <PlusIcon />
+            </button>
+            <button className="filter-btn filter-btn--icon">
+              <FilterIcon />
+            </button>
+            <button className="filter-btn filter-btn--icon">
+              <SortArrowsIcon />
+            </button>
+          </div>
+          <div className="table-filters__right">
+            <SearchInput
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder={PAYMENTS_TABLE_CONSTANTS.SEARCH_PLACEHOLDER}
+              hideKbdShortcut
+              hocStyles={{ width: PAYMENTS_TABLE_CONSTANTS.SEARCH_INPUT_WIDTH }}
+            />
+          </div>
         </div>
-        <div className="pagination__controls">
-          <button
-            type="button"
-            className="pagination__btn"
-            onClick={() => setPage((current) => Math.max(1, current - 1))}
-            disabled={page === 1}
-          >
-            ‹
-          </button>
-          {Array.from({ length: pageCount }).map((_, index) => {
-            const pageNumber = index + 1;
-            return (
+
+        <div className="table-card" aria-label="Payments table">
+          <div className="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th
+                    style={{
+                      width: PAYMENTS_TABLE_CONSTANTS.CHECKBOX_COLUMN_WIDTH,
+                    }}
+                  >
+                    <input
+                      type="checkbox"
+                      checked={isAllRowsSelected}
+                      onChange={toggleAllRows}
+                      className="table-checkbox"
+                    />
+                  </th>
+                  <th>
+                    <button type="button" onClick={() => setSort("id")}>
+                      Order ID {sortIndicatorFor("id")}
+                    </button>
+                  </th>
+                  <th>
+                    <button type="button" onClick={() => setSort("customer")}>
+                      User {sortIndicatorFor("customer")}
+                    </button>
+                  </th>
+                  <th>Project</th>
+                  <th>Address</th>
+                  <th>
+                    <button type="button" onClick={() => setSort("date")}>
+                      Date {sortIndicatorFor("date")}
+                    </button>
+                  </th>
+                  <th>
+                    <button type="button" onClick={() => setSort("status")}>
+                      Status {sortIndicatorFor("status")}
+                    </button>
+                  </th>
+                  <th
+                    style={{
+                      width: PAYMENTS_TABLE_CONSTANTS.CHECKBOX_COLUMN_WIDTH,
+                    }}
+                  ></th>
+                </tr>
+              </thead>
+              <tbody>
+                {isLoading ? (
+                  <tr>
+                    <td colSpan={PAYMENTS_TABLE_CONSTANTS.TABLE_COLUMNS_COUNT}>
+                      {TABLE_MESSAGES.LOADING}
+                    </td>
+                  </tr>
+                ) : paginatedPayments.length > 0 ? (
+                  paginatedPayments.map((payment) => (
+                    <tr
+                      key={payment.id}
+                      className={
+                        selectedRows.has(payment.id)
+                          ? "table-row--selected"
+                          : ""
+                      }
+                      onClick={() => handleToggleDashboard()}
+                    >
+                      <td>
+                        <input
+                          type="checkbox"
+                          checked={selectedRows.has(payment.id)}
+                          onChange={() => toggleRowSelection(payment.id)}
+                          className="table-checkbox"
+                        />
+                      </td>
+                      <td className="table-cell--id">{payment.id}</td>
+                      <td>
+                        <div className="table-customer">
+                          <div
+                            className="table-customer__avatar"
+                            style={{
+                              background: getAvatarColor(payment.customer),
+                            }}
+                          >
+                            {getInitials(payment.customer)}
+                          </div>
+                          <span className="table-customer__name">
+                            {payment.customer}
+                          </span>
+                        </div>
+                      </td>
+                      <td className="table-cell--order">
+                        {payment?.project ?? payment?.orderId ?? "-"}
+                      </td>
+                      <td className="table-cell--location">
+                        {payment?.location ?? "-"}
+                      </td>
+                      <td className="table-cell--date">
+                        <span className="table-date">
+                          <CalendarIcon className="table-date__icon" />
+                          {formatRelativeTime(payment.date)}
+                        </span>
+                      </td>
+                      <td>
+                        <span
+                          className={`status-pill status-pill--${payment.status}`}
+                        >
+                          <span className="status-pill__dot" />
+                          {getStatusLabel(payment.status)}
+                        </span>
+                      </td>
+                      <td>
+                        <button
+                          className="table-menu-btn"
+                          aria-label="More options"
+                        >
+                          ⋯
+                        </button>
+                      </td>
+                    </tr>
+                  ))
+                ) : (
+                  <tr>
+                    <td colSpan={PAYMENTS_TABLE_CONSTANTS.TABLE_COLUMNS_COUNT}>
+                      {TABLE_MESSAGES.NO_RESULTS}
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+
+          <footer className="pagination">
+            <div className="pagination__info"></div>
+            <div className="pagination__controls">
               <button
-                key={pageNumber}
                 type="button"
-                className={`pagination__btn ${
-                  page === pageNumber ? 'pagination__btn--active' : ''
-                }`}
-                onClick={() => setPage(pageNumber)}
+                className="pagination__btn"
+                onClick={goToPreviousPage}
+                disabled={page === 1}
+                aria-label="Previous page"
               >
-                {pageNumber}
+                <ChevronLeft width={20} height={20} />
               </button>
-            );
-          })}
-          <button
-            type="button"
-            className="pagination__btn"
-            onClick={() => setPage((current) => Math.min(pageCount, current + 1))}
-            disabled={page === pageCount}
-          >
-            ›
-          </button>
+              {Array.from({ length: pageCount }).map((_, index) => {
+                const pageNumber = index + 1;
+                return (
+                  <button
+                    key={pageNumber}
+                    type="button"
+                    className={`pagination__btn ${
+                      page === pageNumber ? "pagination__btn--active" : ""
+                    }`}
+                    onClick={() => setPage(pageNumber)}
+                  >
+                    {pageNumber}
+                  </button>
+                );
+              })}
+              <button
+                type="button"
+                className="pagination__btn"
+                onClick={goToNextPage}
+                disabled={page === pageCount}
+                aria-label="Next page"
+              >
+                <ChevronRight width={20} height={20} fillOpacity={1} />
+              </button>
+            </div>
+          </footer>
         </div>
-      </footer>
-    </section>
+      </section>
+    </div>
   );
 };
-
-
-
-

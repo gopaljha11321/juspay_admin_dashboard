@@ -1,4 +1,4 @@
-export type SortDirection = 'asc' | 'desc';
+export type SortDirection = "asc" | "desc";
 
 export type SortConfig<T> = {
   key: keyof T;
@@ -19,7 +19,7 @@ export const sortBy = <T>(items: T[], config: SortConfig<T> | null): T[] => {
     if (aValue == null) return 1;
     if (bValue == null) return -1;
 
-    if (typeof aValue === 'number' && typeof bValue === 'number') {
+    if (typeof aValue === "number" && typeof bValue === "number") {
       return aValue - bValue;
     }
 
@@ -31,9 +31,5 @@ export const sortBy = <T>(items: T[], config: SortConfig<T> | null): T[] => {
     return 0;
   });
 
-  return direction === 'asc' ? sorted : sorted.reverse();
+  return direction === "asc" ? sorted : sorted.reverse();
 };
-
-
-
-

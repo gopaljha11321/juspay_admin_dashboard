@@ -1,18 +1,33 @@
+.root {
+  flex: 1;
+  max-width: 420px;
+}
+
 .field {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 4px 8px;
+  padding: 8px 12px;
   border-radius: 8px;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--color-border-subtle);
+  background: var(--color-bg-elevated);
   color: var(--color-text-subtle);
-  background: #f9fafb;
 }
 
 .shortcut {
-  font-size: 14px;
+  font-size: 11px;
   color: var(--color-text-subtle);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  padding: 2px 6px;
+  width: fit-content;
+  width: 32px;
+  background: var(--color-bg-elevated);
+}
+
+.input {
+  border: none;
+  background: var(--color-bg-elevated);
+  width: calc(100% - 24px);
+}
+.input:focus-visible {
+  outline: none;
 }

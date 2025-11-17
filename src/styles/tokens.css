@@ -6,6 +6,7 @@
   --color-bg: #f5f7fb;
   --color-bg-elevated: #ffffff;
   --color-bg-soft: #f1f5f9;
+  --color-bg-secondary: #f7f9fb;
   --color-border-subtle: #e5e7eb;
   --color-border-strong: #cbd5e1;
 
@@ -65,4 +66,5 @@ body[data-theme="dark"] {
   --shadow-subtle: 0 8px 24px rgba(15, 23, 42, 0.5);
   --color-text-strong-active: rgba(255, 255, 255, 0.4);
   --color-text-strong-disabled: rgba(255, 255, 255, 0.2);
+  --color-bg-secondary: #ffffff0d;
 }
