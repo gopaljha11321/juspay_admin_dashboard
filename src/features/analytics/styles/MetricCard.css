@@ -1,34 +1,42 @@
 .metric-card {
-  background: white;
+  background: var(--color-white);
   border-radius: 12px;
   padding: 20px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  box-shadow: var(--shadow-card);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
+  height: fit-content;
+  width: -webkit-fill-available;
+  gap: 12px;
+  display: flex;
+  flex-direction: column;
 }
 
 .metric-card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  box-shadow: var(--shadow-card-hover);
 }
 
 .metric-card__title {
   font-size: 14px;
-  font-weight: 500;
-  color: var(--color-text-subtle, #64748b);
-  margin: 0 0 12px 0;
+  font-weight: 600;
+  color: var(--color-text-strong);
+  margin: 0 0 0 0;
+  gap: 12px;
+  display: flex;
+  flex-direction: column;
 }
 
 .metric-card__content {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 28px;
 }
 
 .metric-card__value {
   font-size: 32px;
   font-weight: 700;
-  color: var(--color-text-strong, #0f172a);
+  color: var(--color-text-strong);
   line-height: 1;
 }
 
@@ -41,14 +49,3 @@
   padding: 4px 8px;
   border-radius: 6px;
 }
-
-.metric-card__trend--up {
-  color: #10b981;
-  background-color: #d1fae5;
-}
-
-.metric-card__trend--down {
-  color: #ef4444;
-  background-color: #fee2e2;
-}
-

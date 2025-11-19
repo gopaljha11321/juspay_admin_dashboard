@@ -1,6 +1,15 @@
 import type { RevenueData } from "../types";
 import { formatCurrency } from "../utils/format.utils";
 import { ANALYTICS_LABELS } from "../constants/analytics.constants";
+import {
+  LineChart,
+  Line,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  ResponsiveContainer,
+} from "recharts";
 import "../styles/RevenueChart.css";
 
 type RevenueChartProps = {
@@ -17,92 +26,92 @@ export const RevenueChart = ({
   const maxValue = Math.max(
     ...data.flatMap((d) => [d.currentWeek, d.previousWeek])
   );
+  const maxYValue = Math.ceil(maxValue / 10) * 10;
+
+  const chartData = data.map((item) => ({
+    month: item.month,
+    currentWeek: item.currentWeek,
+    previousWeek: item.previousWeek,
+  }));
+
+  const splitIndex = Math.floor(data.length / 2);
+
+  const solidData = chartData.slice(0, splitIndex + 1);
+
+  const dashedData = chartData.slice(splitIndex);
+
+  const YAxisFormatter = (value: number) => (value <= 0 ? "0" : `${value}M`);
 
   return (
-    <div className="revenue-chart">
-      <div className="revenue-chart__header">
-        <h3 className="revenue-chart__title">{ANALYTICS_LABELS.REVENUE_CHART}</h3>
-        <div className="revenue-chart__legend">
-          <div className="revenue-chart__legend-item">
-            <span className="revenue-chart__legend-dot revenue-chart__legend-dot--current"></span>
-            <span className="revenue-chart__legend-label">
-              {ANALYTICS_LABELS.CURRENT_WEEK}
-            </span>
-            <span className="revenue-chart__legend-value">
+    <div className="chart-card">
+      <div className="header-container">
+        <div className="title-legend">
+          <div className="revenue-title">{ANALYTICS_LABELS.REVENUE_CHART}</div>
+          <div className="legend-item">
+            <span className="dot-black"></span>
+            {ANALYTICS_LABELS.CURRENT_WEEK}{" "}
+            <span style={{ fontWeight: 700 }}>
               {formatCurrency(currentWeekRevenue)}
             </span>
           </div>
-          <div className="revenue-chart__legend-item">
-            <span className="revenue-chart__legend-dot revenue-chart__legend-dot--previous"></span>
-            <span className="revenue-chart__legend-label">
-              {ANALYTICS_LABELS.PREVIOUS_WEEK}
-            </span>
-            <span className="revenue-chart__legend-value">
+          <div className="legend-item">
+            <span className="dot-blue"></span>
+            {ANALYTICS_LABELS.PREVIOUS_WEEK}{" "}
+            <span style={{ fontWeight: 700 }}>
               {formatCurrency(previousWeekRevenue)}
             </span>
           </div>
         </div>
       </div>
-      <div className="revenue-chart__content">
-        <div className="revenue-chart__y-axis">
-          <span className="revenue-chart__y-label">30M</span>
-          <span className="revenue-chart__y-label">20M</span>
-          <span className="revenue-chart__y-label">10M</span>
-          <span className="revenue-chart__y-label">0</span>
-        </div>
-        <div className="revenue-chart__lines">
-          <svg
-            width="100%"
-            height="100%"
-            viewBox="0 0 600 200"
-            preserveAspectRatio="none"
+      <div className="chart-area">
+        <ResponsiveContainer width="100%" height="100%">
+          <LineChart
+            data={chartData}
+            margin={{ top: 20, right: 30, left: 10, bottom: 5 }}
           >
-            {/* Current Week Line */}
-            <polyline
-              className="revenue-chart__line revenue-chart__line--current"
-              points={data
-                .map((d, i) => {
-                  const x = (i / (data.length - 1)) * 600;
-                  const y = 200 - (d.currentWeek / maxValue) * 180;
-                  return `${x},${y}`;
-                })
-                .join(" ")}
+            <CartesianGrid
+              stroke="var(--color-gray-200)"
+              strokeDasharray="3 3"
+              vertical={false}
             />
-            {/* Current Week Dashed Projection */}
-            <polyline
-              className="revenue-chart__line revenue-chart__line--dashed"
-              points={data
-                .slice(Math.floor(data.length / 2))
-                .map((d, i, arr) => {
-                  const startIndex = Math.floor(data.length / 2);
-                  const x = ((i + startIndex) / (data.length - 1)) * 600;
-                  const y = 200 - (d.currentWeek / maxValue) * 180 - 20;
-                  return `${x},${y}`;
-                })
-                .join(" ")}
+            <XAxis
+              dataKey="month"
+              axisLine={false}
+              tickLine={false}
+              padding={{ left: 20, right: 20 }}
+              style={{ fontSize: "14px", fill: "var(--color-gray-600)" }}
             />
-            {/* Previous Week Line */}
-            <polyline
-              className="revenue-chart__line revenue-chart__line--previous"
-              points={data
-                .map((d, i) => {
-                  const x = (i / (data.length - 1)) * 600;
-                  const y = 200 - (d.previousWeek / maxValue) * 180;
-                  return `${x},${y}`;
-                })
-                .join(" ")}
+            <YAxis
+              tickFormatter={YAxisFormatter}
+              domain={[0, maxYValue]}
+              axisLine={false}
+              tickLine={false}
+              style={{ fontSize: "14px", fill: "var(--color-gray-500)" }}
+              orientation="left"
+              tickCount={4}
             />
-          </svg>
-          <div className="revenue-chart__x-axis">
-            {data.map((item, index) => (
-              <span key={index} className="revenue-chart__x-label">
-                {item.month}
-              </span>
-            ))}
-          </div>
-        </div>
+            <Line
+              type="natural"
+              dataKey="previousWeek"
+              stroke="var(--color-chart-line-light)"
+              strokeWidth={3}
+              dot={false}
+              activeDot={false}
+              isAnimationActive={true}
+            />
+            <Line
+              type="natural"
+              dataKey="currentWeek"
+              stroke="var(--brand-color)"
+              strokeWidth={3}
+              dot={false}
+              activeDot={false}
+              data={solidData}
+              isAnimationActive={true}
+            />
+          </LineChart>
+        </ResponsiveContainer>
       </div>
     </div>
   );
 };
-

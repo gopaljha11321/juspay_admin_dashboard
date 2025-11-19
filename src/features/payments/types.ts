@@ -24,7 +24,6 @@ export type Payment = {
   avatar?: string;
 };
 
-// PaymentsTable types
 export type ColumnKey = keyof Payment | "customerOrder";
 
 export type PaymentsTableProps = {

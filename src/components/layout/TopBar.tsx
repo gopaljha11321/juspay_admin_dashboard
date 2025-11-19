@@ -48,19 +48,27 @@ export const TopBar = () => {
           <div className="topbar-icon">
             <Switch checked={theme === "dark"} onChange={toggleTheme} />
           </div>
-          <div className="topbar-icon">
+          <button
+            className="topbar-icon"
+            role="button"
+            onClick={toggleRightSidebar}
+          >
             <ClockCounterWise />
-          </div>
-          <div className="topbar-icon">
+          </button>
+          <button
+            className="topbar-icon"
+            role="button"
+            onClick={toggleRightSidebar}
+          >
             <Bell />
-          </div>
-          <div
+          </button>
+          <button
             className="topbar-icon"
             role="button"
             onClick={toggleRightSidebar}
           >
             <Contact />
-          </div>
+          </button>
         </div>
       </div>
     </header>

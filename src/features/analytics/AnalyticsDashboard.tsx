@@ -7,7 +7,11 @@ import { SalesChannelChart } from "./components/SalesChannelChart";
 import { useAnalyticsData } from "./hooks/useAnalyticsData";
 import "./styles/analytics.css";
 
-const AnalyticsDashboard = () => {
+const AnalyticsDashboard = ({
+  handleToggleDashboard,
+}: {
+  handleToggleDashboard: () => void;
+}) => {
   const { data, isLoading, error } = useAnalyticsData();
 
   if (isLoading) {
@@ -27,38 +31,51 @@ const AnalyticsDashboard = () => {
   }
 
   return (
-    <div className="analytics-dashboard">
-      {/* Top Metrics Row */}
-      <div className="analytics-grid analytics-grid--metrics">
-        <MetricCard metric={data.metrics.customers} />
-        <MetricCard metric={data.metrics.orders} />
-        <ProjectionsChart data={data.projectionsVsActuals} />
-      </div>
+    <>
+      <button onClick={handleToggleDashboard} className="analytics-header">
+        eCommerce
+      </button>
+      <div className="analytics-dashboard">
+        <div className="analytics-grid analytics-grid--top">
+          <div className="metrics-grid">
+            <MetricCard
+              metric={data.metrics.customers}
+              bgColor={"var(--metric-card-bg-color-0)"}
+              fontColor={"var(--metric-card-font-color-0)"}
+            />
+            <MetricCard
+              metric={data.metrics.orders}
+              bgColor={"var(--color-bg-secondary)"}
+            />
+            <MetricCard
+              metric={data.metrics.revenue}
+              bgColor={"var(--color-bg-secondary)"}
+            />
+            <MetricCard
+              metric={data.metrics.growth}
+              bgColor={"var(--metric-card-bg-color-1)"}
+              fontColor={"var(--metric-card-font-color-0)"}
+            />
+          </div>
+          <ProjectionsChart data={data.projectionsVsActuals} />
+        </div>
 
-      {/* Second Metrics Row */}
-      <div className="analytics-grid analytics-grid--secondary-metrics">
-        <MetricCard metric={data.metrics.revenue} />
-        <MetricCard metric={data.metrics.growth} />
-      </div>
+        <div className="analytics-grid analytics-grid--revenue">
+          <RevenueChart
+            data={data.revenueData}
+            currentWeekRevenue={data.currentWeekRevenue}
+            previousWeekRevenue={data.previousWeekRevenue}
+          />
+          <RevenueByLocation locations={data.revenueByLocation} />
+        </div>
 
-      {/* Revenue Chart and Location Row */}
-      <div className="analytics-grid analytics-grid--revenue">
-        <RevenueChart
-          data={data.revenueData}
-          currentWeekRevenue={data.currentWeekRevenue}
-          previousWeekRevenue={data.previousWeekRevenue}
-        />
-        <RevenueByLocation locations={data.revenueByLocation} />
+        <div className="analytics-grid analytics-grid--bottom">
+          <TopProductsTable products={data.topProducts} />
+          <SalesChannelChart channels={data.salesChannels} />
+        </div>
       </div>
-
-      {/* Bottom Row - Products and Sales */}
-      <div className="analytics-grid analytics-grid--bottom">
-        <TopProductsTable products={data.topProducts} />
-        <SalesChannelChart channels={data.salesChannels} />
-      </div>
-    </div>
+    </>
   );
 };
 
 export default AnalyticsDashboard;
-

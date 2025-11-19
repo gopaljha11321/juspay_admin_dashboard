@@ -13,7 +13,7 @@ export const App = () => {
       {isOrderListOpen ? (
         <PaymentsDashboard handleToggleDashboard={handleToggleDashboard} />
       ) : (
-        <AnalyticsDashboard />
+        <AnalyticsDashboard handleToggleDashboard={handleToggleDashboard} />
       )}
     </PageShell>
   );

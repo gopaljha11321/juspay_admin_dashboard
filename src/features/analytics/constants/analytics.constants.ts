@@ -8,7 +8,7 @@ export const ANALYTICS_CONSTANTS = {
     ACTUAL: "#6b8cce",
   },
   SALES_CHANNEL_COLORS: {
-    DIRECT: "#1a1d29",
+    DIRECT: "green",
     AFFILIATE: "#84dcc6",
     SPONSORED: "#95a4fc",
     EMAIL: "#a8c5da",
@@ -35,4 +35,3 @@ export const TABLE_HEADERS = {
   QUANTITY: "Quantity",
   AMOUNT: "Amount",
 } as const;
-

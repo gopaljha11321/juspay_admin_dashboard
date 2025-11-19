@@ -1,8 +1,3 @@
-/**
- * Format large numbers with K/M suffix
- * @param value - The number to format
- * @returns Formatted string with K/M suffix
- */
 export const formatLargeNumber = (value: number): string => {
   if (value >= 1000000) {
     return `${(value / 1000000).toFixed(0)}M`;
@@ -13,11 +8,6 @@ export const formatLargeNumber = (value: number): string => {
   return value.toString();
 };
 
-/**
- * Format currency values
- * @param value - The number to format
- * @returns Formatted currency string
- */
 export const formatCurrency = (value: number): string => {
   return new Intl.NumberFormat("en-US", {
     style: "currency",
@@ -27,12 +17,6 @@ export const formatCurrency = (value: number): string => {
   }).format(value);
 };
 
-/**
- * Format percentage values
- * @param value - The number to format
- * @param showSign - Whether to show + or - sign
- * @returns Formatted percentage string
- */
 export const formatPercentage = (
   value: number,
   showSign: boolean = true

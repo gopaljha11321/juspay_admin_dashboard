@@ -1,29 +1,35 @@
 .revenue-location {
-  background: white;
+  background: var(--color-bg-secondary);
   border-radius: 12px;
-  padding: 20px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  padding: 24px;
+  box-shadow: var(--shadow-card);
+  width: 202px;
 }
 
 .revenue-location__title {
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 600;
-  color: var(--color-text-strong, #0f172a);
-  margin: 0 0 20px 0;
+  color: var(--color-text-strong);
 }
 
 .revenue-location__content {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 16px;
 }
 
 .revenue-location__map {
   width: 100%;
-  height: 140px;
-  background: linear-gradient(135deg, #f0f4f8 0%, #e2e8f0 100%);
+  height: 82px;
+  background: transparent;
   border-radius: 8px;
   overflow: hidden;
+}
+
+.revenue-location__map svg {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .revenue-location__svg {
@@ -31,14 +37,14 @@
 }
 
 .revenue-location__continent {
-  fill: #cbd5e1;
-  stroke: #94a3b8;
+  fill: var(--color-slate-300);
+  stroke: var(--color-slate-400);
   stroke-width: 0.5;
 }
 
 .revenue-location__marker {
-  fill: #3b82f6;
-  stroke: white;
+  fill: var(--color-blue-500);
+  stroke: var(--color-white);
   stroke-width: 1.5;
   cursor: pointer;
   transition: r 0.2s ease;
@@ -51,43 +57,55 @@
 .revenue-location__list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 16px;
 }
 
 .revenue-location__item {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding-bottom: 12px;
-  border-bottom: 1px solid #e2e8f0;
+  gap: 12px;
+  width: 154px;
 }
 
 .revenue-location__item:last-child {
-  border-bottom: none;
   padding-bottom: 0;
 }
 
-.revenue-location__city {
-  font-size: 14px;
-  color: var(--color-text-strong, #0f172a);
-  font-weight: 500;
-  position: relative;
-  padding-bottom: 2px;
+.revenue-location__info {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 
-.revenue-location__city::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 60%;
-  height: 2px;
-  background: linear-gradient(90deg, #3b82f6 0%, transparent 100%);
+.revenue-location__city {
+  font-size: 12px;
+  color: var(--color-text-strong);
+  font-weight: 400;
+  margin-bottom: 2px;
+}
+
+.revenue-location__progress-container {
+  width: 100%;
+  height: 4px;
+  background-color: var(--color-gray-200);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.revenue-location__progress-bar {
+  height: 100%;
+  background-color: var(--bar-chart-bg-color-0);
+  border-radius: 2px;
+  transition: width 0.5s ease-out;
 }
 
 .revenue-location__revenue {
   font-size: 14px;
   font-weight: 600;
-  color: var(--color-text-strong, #0f172a);
+  color: var(--color-text-strong);
+  flex-shrink: 0;
+  min-width: 45px;
+  text-align: right;
 }
-

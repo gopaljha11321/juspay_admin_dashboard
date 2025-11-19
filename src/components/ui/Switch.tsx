@@ -1,3 +1,5 @@
+import Sun from "src/assets/svgs/sun";
+
 type SwitchProps = {
   checked: boolean;
   onChange: () => void;
@@ -5,14 +7,8 @@ type SwitchProps = {
 
 export const Switch = ({ checked, onChange }: SwitchProps) => {
   return (
-    <button
-      type="button"
-      role="switch"
-      aria-checked={checked}
-      className={`switch ${checked ? "switch--on" : ""}`}
-      onClick={onChange}
-    >
-      <span className="switch__thumb" />
+    <button type="button" aria-checked={checked} onClick={onChange}>
+      <Sun />
     </button>
   );
 };

@@ -12,7 +12,7 @@ export const mockAnalyticsData: AnalyticsData = {
     orders: {
       title: "Orders",
       value: "1,219",
-      trend: 0.03,
+      trend: -0.03,
       direction: "down",
     },
     revenue: {
@@ -37,18 +37,38 @@ export const mockAnalyticsData: AnalyticsData = {
     { month: "Jun", projection: 26000000, actual: 24000000 },
   ],
   revenueData: [
-    { month: "Jan", currentWeek: 12000000, previousWeek: 8000000 },
-    { month: "Feb", currentWeek: 9000000, previousWeek: 16000000 },
-    { month: "Mar", currentWeek: 15000000, previousWeek: 14000000 },
-    { month: "Apr", currentWeek: 18000000, previousWeek: 12000000 },
-    { month: "May", currentWeek: 20000000, previousWeek: 11000000 },
-    { month: "Jun", currentWeek: 22000000, previousWeek: 14000000 },
+    { month: "Jan", currentWeek: 120, previousWeek: 100 },
+    { month: "Feb", currentWeek: 90, previousWeek: 160 },
+    { month: "Mar", currentWeek: 15, previousWeek: 140 },
+    { month: "Apr", currentWeek: 18, previousWeek: 120 },
+    { month: "May", currentWeek: 20, previousWeek: 110 },
+    { month: "Jun", currentWeek: 220, previousWeek: 140 },
   ],
   revenueByLocation: [
-    { city: "New York", revenue: "72K", coordinates: { x: 25, y: 35 } },
-    { city: "San Francisco", revenue: "39K", coordinates: { x: 15, y: 45 } },
-    { city: "Sydney", revenue: "25K", coordinates: { x: 85, y: 70 } },
-    { city: "Singapore", revenue: "61K", coordinates: { x: 75, y: 55 } },
+    {
+      city: "New York",
+      revenue: "72K",
+      coordinates: { x: 25, y: 35 },
+      geoCoordinates: [-74.0059, 40.7128],
+    },
+    {
+      city: "San Francisco",
+      revenue: "39K",
+      coordinates: { x: 15, y: 45 },
+      geoCoordinates: [-122.4194, 37.7749],
+    },
+    {
+      city: "Sydney",
+      revenue: "25K",
+      coordinates: { x: 85, y: 70 },
+      geoCoordinates: [151.2093, -33.8688],
+    },
+    {
+      city: "Singapore",
+      revenue: "61K",
+      coordinates: { x: 75, y: 55 },
+      geoCoordinates: [103.8198, 1.3521],
+    },
   ],
   topProducts: [
     {
@@ -116,4 +136,3 @@ export const mockAnalyticsData: AnalyticsData = {
   currentWeekRevenue: 58211,
   previousWeekRevenue: 68768,
 };
-

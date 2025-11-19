@@ -36,24 +36,20 @@ export const usePaymentsTable = ({
     null
   );
 
-  // Reset to first page when search query changes
   useEffect(() => {
     setPage(1);
   }, [searchQuery]);
 
-  // Filter payments based on search query
   const filteredPayments = useMemo(
     () => filterPaymentsBySearch(payments, searchQuery),
     [payments, searchQuery]
   );
 
-  // Sort payments based on current sort configuration
   const sortedPayments = useMemo(
     () => sortBy(filteredPayments, sortConfig),
     [filteredPayments, sortConfig]
   );
 
-  // Calculate total number of pages
   const pageCount = useMemo(
     () =>
       Math.max(
@@ -63,7 +59,6 @@ export const usePaymentsTable = ({
     [sortedPayments.length]
   );
 
-  // Get payments for current page
   const paginatedPayments = useMemo(
     () =>
       sortedPayments.slice(
@@ -73,7 +68,6 @@ export const usePaymentsTable = ({
     [sortedPayments, page]
   );
 
-  // Check if all rows on current page are selected
   const isAllRowsSelected = useMemo(
     () =>
       selectedRows.size === paginatedPayments.length &&
@@ -81,7 +75,6 @@ export const usePaymentsTable = ({
     [selectedRows.size, paginatedPayments.length]
   );
 
-  // Toggle individual row selection
   const toggleRowSelection = useCallback((id: string) => {
     setSelectedRows((prev) => {
       const newSet = new Set(prev);
@@ -94,7 +87,6 @@ export const usePaymentsTable = ({
     });
   }, []);
 
-  // Toggle all rows selection on current page
   const toggleAllRows = useCallback(() => {
     if (selectedRows.size === paginatedPayments.length) {
       setSelectedRows(new Set());
@@ -103,7 +95,6 @@ export const usePaymentsTable = ({
     }
   }, [selectedRows.size, paginatedPayments]);
 
-  // Set sort configuration
   const setSort = useCallback(
     (key: keyof Payment | "customer") => {
       setPage(1);
@@ -119,7 +110,6 @@ export const usePaymentsTable = ({
     []
   );
 
-  // Get sort indicator for a column
   const sortIndicatorFor = useCallback(
     (key: ColumnKey): string | null => {
       if (!sortConfig || sortConfig.key !== key) return null;
@@ -128,12 +118,10 @@ export const usePaymentsTable = ({
     [sortConfig]
   );
 
-  // Navigate to next page
   const goToNextPage = useCallback(() => {
     setPage((current) => Math.min(pageCount, current + 1));
   }, [pageCount]);
 
-  // Navigate to previous page
   const goToPreviousPage = useCallback(() => {
     setPage((current) => Math.max(1, current - 1));
   }, []);

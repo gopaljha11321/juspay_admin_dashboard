@@ -31,6 +31,7 @@ export type LocationRevenue = {
     x: number;
     y: number;
   };
+  geoCoordinates?: [number, number];
 };
 
 export type TopSellingProduct = {
@@ -63,4 +64,3 @@ export type AnalyticsData = {
   currentWeekRevenue: number;
   previousWeekRevenue: number;
 };
-

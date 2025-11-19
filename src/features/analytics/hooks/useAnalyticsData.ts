@@ -17,8 +17,7 @@ export const useAnalyticsData = (): UseAnalyticsDataReturn => {
     const fetchData = async () => {
       try {
         setIsLoading(true);
-        // Simulate API call
-        await new Promise((resolve) => setTimeout(resolve, 500));
+        await new Promise((resolve) => setTimeout(resolve, 500)); // TODO: Implement real data fetching later
         setData(mockAnalyticsData);
         setError(null);
       } catch (err) {
@@ -37,4 +36,3 @@ export const useAnalyticsData = (): UseAnalyticsDataReturn => {
     error,
   };
 };
-

@@ -22,7 +22,6 @@ export const formatRelativeTime = (dateString: string): string => {
   } else if (diffInDays < 7) {
     return `${diffInDays} days ago`;
   } else {
-    // Format as "Feb 2, 2023"
     return date.toLocaleDateString("en-US", {
       month: "short",
       day: "numeric",

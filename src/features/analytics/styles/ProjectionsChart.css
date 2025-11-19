@@ -1,81 +1,41 @@
 .projections-chart {
-  background: white;
+  background: var(--color-bg-secondary);
   border-radius: 12px;
-  padding: 20px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  padding: 24px;
+  box-shadow: var(--shadow-card);
 }
 
 .projections-chart__title {
   font-size: 14px;
   font-weight: 600;
-  color: var(--color-text-strong, #0f172a);
+  color: var(--color-text-strong);
   margin: 0 0 16px 0;
 }
 
-.projections-chart__content {
-  display: flex;
-  gap: 12px;
-  height: 180px;
+.tooltip-box {
+  padding: 12px;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-gray-200);
+  border-radius: 8px;
+  box-shadow: var(--shadow-elevation-sm);
+  font-size: 14px;
+  color: var(--color-gray-700);
 }
 
-.projections-chart__y-axis {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding-top: 10px;
-  padding-bottom: 20px;
+.tooltip-title {
+  font-weight: bold;
+  font-size: 16px;
+  margin-bottom: 4px;
 }
 
-.projections-chart__y-label {
-  font-size: 12px;
-  color: var(--color-text-subtle, #94a3b8);
+.tooltip-total-value {
+  font-weight: 600;
 }
 
-.projections-chart__bars {
-  flex: 1;
-  display: flex;
-  align-items: flex-end;
-  gap: 16px;
-  padding-bottom: 20px;
+.series-b-color {
+  color: var(--color-chart-fill-light);
 }
 
-.projections-chart__bar-group {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
+.series-a-color {
+  color: var(--color-chart-line-blue);
 }
-
-.projections-chart__bars-container {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  gap: 4px;
-  align-items: flex-end;
-}
-
-.projections-chart__bar {
-  flex: 1;
-  border-radius: 4px 4px 0 0;
-  transition: opacity 0.2s ease;
-}
-
-.projections-chart__bar:hover {
-  opacity: 0.8;
-  cursor: pointer;
-}
-
-.projections-chart__bar--projection {
-  background-color: #9fb8dc;
-}
-
-.projections-chart__bar--actual {
-  background-color: #6b8cce;
-}
-
-.projections-chart__x-label {
-  font-size: 12px;
-  color: var(--color-text-subtle, #94a3b8);
-}
-

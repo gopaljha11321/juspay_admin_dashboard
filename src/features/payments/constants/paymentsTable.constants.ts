@@ -7,16 +7,16 @@ export const PAYMENTS_TABLE_CONSTANTS = {
 } as const;
 
 export const AVATAR_COLORS = [
-  "#ef4444",
-  "#f97316",
-  "#f59e0b",
-  "#84cc16",
-  "#10b981",
-  "#06b6d4",
-  "#3b82f6",
-  "#6366f1",
-  "#8b5cf6",
-  "#ec4899",
+  "var(--color-avatar-1)",
+  "var(--color-avatar-2)",
+  "var(--color-avatar-3)",
+  "var(--color-avatar-4)",
+  "var(--color-avatar-5)",
+  "var(--color-avatar-6)",
+  "var(--color-avatar-7)",
+  "var(--color-avatar-8)",
+  "var(--color-avatar-9)",
+  "var(--color-avatar-10)",
 ] as const;
 
 export const STATUS_LABELS: Record<string, string> = {

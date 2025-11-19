@@ -46,7 +46,7 @@ export const PaymentsDashboard = ({
   return (
     <div className="dashboard-main">
       {error && (
-        <p role="alert" style={{ color: "#b91c1c", marginBottom: 12 }}>
+        <p role="alert" style={{ color: "var(--color-danger-medium)", marginBottom: 12 }}>
           {error}
         </p>
       )}
